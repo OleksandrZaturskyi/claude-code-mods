@@ -54,6 +54,16 @@ npm run format     # Prettier writes the fixes
 
 `claude plugin validate plugins/<mod>` and `claude plugin test plugins/<mod>` check one mod.
 
+## Release
+
+Each mod has its own version and tags, in Claude Code's `<mod>--v<version>` form (`context-line--v0.1.1`):
+
+1. Raise `version` in `plugins/<mod>/.claude-plugin/plugin.json` (the marketplace entry carries no version) and commit with the change
+2. From `plugins/<mod>`, with a clean tree: `claude plugin tag` (it validates the mod and refuses a tag that exists; `--dry-run` shows the plan)
+3. `git push origin main <mod>--v<version>`
+
+Users get the update only when `version` changes: Claude Code keeps the cached copy until then. An older release installs with the marketplace pinned to its tag: `claude plugin marketplace add OleksandrZaturskyi/claude-code-mods#<mod>--v<version>` (it pins both mods to that commit).
+
 ## Layout
 
 ```
