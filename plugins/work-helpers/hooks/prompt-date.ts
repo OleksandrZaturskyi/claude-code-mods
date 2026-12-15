@@ -6,7 +6,9 @@ const RELATIVE_TIME =
 
 function describeNow(now: number): string {
   const date = new Date(now)
-  const day = date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replaceAll('/', '.')
+  const day = date
+    .toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' })
+    .replaceAll('/', '.')
   const time = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' })
   const weekday = date.toLocaleDateString('en-GB', { weekday: 'long' })
 

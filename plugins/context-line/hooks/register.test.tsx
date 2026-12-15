@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-test('before the first estimate the status line is left as the engine draws it', async ($) => {
+test('before the first estimate the status line is left as the engine draws it', async $ => {
   const ui = await $.ui.mount({
     plugin: 'context-line',
     component: 'StatusLine',

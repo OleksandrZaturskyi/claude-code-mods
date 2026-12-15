@@ -4,7 +4,7 @@ import type { Register } from 'claude-code'
 const CHARACTERS_PER_TOKEN = 4
 
 function estimateTokens(output: unknown): number {
-  const text = typeof output === 'string' ? output : JSON.stringify(output) ?? ''
+  const text = typeof output === 'string' ? output : (JSON.stringify(output) ?? '')
 
   return Math.round(text.length / CHARACTERS_PER_TOKEN)
 }
@@ -24,7 +24,7 @@ export const registerToolWeight: Register = (on, options) => {
     return (
       <Box flexDirection="column">
         {await next(e)}
-        <Text dimColor>  ~{Math.round(tokens / 1000)}k tok</Text>
+        <Text dimColor> ~{Math.round(tokens / 1000)}k tok</Text>
       </Box>
     )
   })

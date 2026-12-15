@@ -41,13 +41,15 @@ function describeCategory(category: ContextCategory, maxTokens: number): string 
 function describeContext(context: SessionContextUsage): string | null {
   const breakdown = context.breakdown
   if (!breakdown || breakdown.rawMaxTokens === 0) {
-    return context.tokens === undefined ? null : `ctx ${formatTokens(context.tokens)} of ${formatTokens(context.window)}`
+    return context.tokens === undefined
+      ? null
+      : `ctx ${formatTokens(context.tokens)} of ${formatTokens(context.window)}`
   }
 
   const max = breakdown.rawMaxTokens
   const shown = breakdown.categories.filter(category => !category.isDeferred && category.tokens > 0)
   // Largest first, re-sorted on every estimate
-  const used = shown.filter(category => category.kind === 'used').sort((a, b) => b.tokens - a.tokens)
+  const used = shown.filter(category => category.kind === 'used').toSorted((a, b) => b.tokens - a.tokens)
   const rest = shown.filter(category => category.kind !== 'used')
   const usedPercent = Math.round((breakdown.totalTokens / max) * 100)
   // «of», not «/»: a terminal takes «167k/400k» for a path and underlines it as a link
