@@ -12,13 +12,20 @@ Four small helpers for Claude Code in one mod.
 
 **Tool result weight** (`hooks/tool-weight.tsx`). Under a finished tool call whose result is 1k tokens or more, a dim `~12k tok`. The count is characters divided by four, an estimate.
 
-## Settings in code
+## Options
 
-| Constant | File | Default |
+Each helper can be switched off, and two have a threshold. Change them in `/config` (the mod's rows), or with `claude plugin configure work-helpers`; a change reloads the mod.
+
+| Option | What it does | Default |
 | --- | --- | --- |
-| `LONG_TURN_MS` | `done-sound.ts` | 2 minutes |
-| `MIN_TOKENS` | `tool-weight.tsx` | 1000 |
-| `RELATIVE_TIME` | `prompt-date.ts` | the list of words |
+| `noPush` | Block pushing from Bash | on |
+| `promptDate` | Date for relative time | on |
+| `doneSound` | Chime after long turns | on |
+| `longTurnMinutes` | How long a turn runs before the chime | 2 |
+| `toolWeight` | Tool result weight | on |
+| `minToolTokens` | Smallest result that gets a weight | 1000 |
+
+The list of relative-time words is `RELATIVE_TIME` in `hooks/prompt-date.ts`.
 
 ## Install
 

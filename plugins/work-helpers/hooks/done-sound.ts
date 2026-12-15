@@ -1,9 +1,10 @@
 import type { Register } from 'claude-code'
 
-// A turn of the main thread longer than this ends with a chime
-const LONG_TURN_MS = 2 * 60 * 1000
+const MINUTE_MS = 60 * 1000
 
-export const registerDoneSound: Register = on => {
+// A turn of the main thread longer than userConfig `longTurnMinutes` (2 by default) ends with a chime
+export const registerDoneSound: Register = (on, options) => {
+  const longTurnMs = (typeof options.longTurnMinutes === 'number' ? options.longTurnMinutes : 2) * MINUTE_MS
   let startedAt: number | null = null
 
   on('turn.start', async ($, e, next) => {
@@ -19,7 +20,7 @@ export const registerDoneSound: Register = on => {
     const duration = (await $.clock.now()) - startedAt
 
     startedAt = null
-    if (duration >= LONG_TURN_MS && e.reason === 'answer') void $.audio.play({ asset: 'sounds/done.wav' }).catch(() => {})
+    if (duration >= longTurnMs && e.reason === 'answer') void $.audio.play({ asset: 'sounds/done.wav' }).catch(() => {})
 
     return completed
   })

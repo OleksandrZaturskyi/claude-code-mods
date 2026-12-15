@@ -1,11 +1,49 @@
 {
   "name": "work-helpers",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Blocks git push, dates prompts with relative time, chimes after long turns, shows the token weight of tool results",
   "author": {
     "name": "Oleksandr Zaturskyi",
     "url": "https://github.com/OleksandrZaturskyi"
   },
   "license": "MIT",
-  "repository": "https://github.com/OleksandrZaturskyi/claude-code-mods"
+  "repository": "https://github.com/OleksandrZaturskyi/claude-code-mods",
+  "userConfig": {
+    "noPush": {
+      "type": "boolean",
+      "title": "Block pushing from Bash",
+      "description": "Refuse any Bash call that runs git's push subcommand",
+      "default": true
+    },
+    "promptDate": {
+      "type": "boolean",
+      "title": "Date for relative time",
+      "description": "Add the current date and weekday beside a prompt that names relative time",
+      "default": true
+    },
+    "doneSound": {
+      "type": "boolean",
+      "title": "Chime after long turns",
+      "description": "Play a short chime when a turn took longer than the threshold below",
+      "default": true
+    },
+    "longTurnMinutes": {
+      "type": "number",
+      "title": "Long turn, minutes",
+      "description": "How long a turn runs before it ends with a chime",
+      "default": 2
+    },
+    "toolWeight": {
+      "type": "boolean",
+      "title": "Tool result weight",
+      "description": "Show ~Nk tok under a tool call with a heavy result",
+      "default": true
+    },
+    "minToolTokens": {
+      "type": "number",
+      "title": "Tool result weight from, tokens",
+      "description": "Results smaller than this stay unmarked",
+      "default": 1000
+    }
+  }
 }
