@@ -64,6 +64,15 @@ Each mod has its own version and tags, in Claude Code's `<mod>--v<version>` form
 
 Users get the update only when `version` changes: Claude Code keeps the cached copy until then. An older release installs with the marketplace pinned to its tag: `claude plugin marketplace add OleksandrZaturskyi/claude-code-mods#<mod>--v<version>` (it pins both mods to that commit).
 
+To try an older release of one mod alone, check its tag out beside the clone and load it for one session, with the installed copy disabled meanwhile:
+
+```
+git worktree add ../cl-0.1.0 context-line--v0.1.0
+claude plugin disable context-line
+claude --plugin-dir ../cl-0.1.0/plugins/context-line
+claude plugin enable context-line          # afterwards; git worktree remove ../cl-0.1.0
+```
+
 ## Layout
 
 ```
