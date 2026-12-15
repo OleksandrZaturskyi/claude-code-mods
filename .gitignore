@@ -1,3 +1,5 @@
 .DS_Store
-.claude-plugin/types/
+.idea/
 node_modules/
+# Claude Code's mod API types, laid per machine by `npm run types` or by Claude Code itself
+**/.claude-plugin/types/

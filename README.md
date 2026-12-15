@@ -36,10 +36,19 @@ claude plugin install context-line@claude-code-mods
 claude plugin install work-helpers@claude-code-mods
 ```
 
-Check before committing (`npm install` once):
+Set up once, and again after a Claude Code update:
 
 ```
-npm run check      # oxlint, Prettier check, then validate and test both mods
+npm install
+npm run types      # lays Claude Code's mod API types beside each mod, for the editor and tsc
+```
+
+No npm package carries those types: Claude Code writes them itself, and `types` copies the newest copy it wrote on this machine for the installed version into each mod's `.claude-plugin/types/` (git-ignored). If it finds none, load the `plugin-authoring` skill in a session, or start one with `claude --plugin-dir plugins/<mod>`, then run it again.
+
+Check before committing:
+
+```
+npm run check      # oxlint, Prettier check, tsc, then validate and test both mods
 npm run format     # Prettier writes the fixes
 ```
 
