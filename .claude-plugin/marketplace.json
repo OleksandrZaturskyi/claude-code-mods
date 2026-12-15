@@ -1,0 +1,16 @@
+{
+  "name": "claude-code-mods",
+  "owner": { "name": "Oleksandr Zaturskyi" },
+  "plugins": [
+    {
+      "name": "context-line",
+      "source": "./plugins/context-line",
+      "description": "A dim row under the status line: context tokens and their split by category"
+    },
+    {
+      "name": "work-helpers",
+      "source": "./plugins/work-helpers",
+      "description": "Blocks git push, dates prompts with relative time, chimes after long turns, shows the token weight of tool results"
+    }
+  ]
+}

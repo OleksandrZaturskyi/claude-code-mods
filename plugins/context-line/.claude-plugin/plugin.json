@@ -1,0 +1,12 @@
+{
+  "name": "context-line",
+  "version": "0.1.0",
+  "description": "A dim row under the status line: context tokens and their split by category, as /context estimates it",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Oleksandr Zaturskyi",
+    "url": "https://github.com/OleksandrZaturskyi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/OleksandrZaturskyi/claude-code-mods"
+}

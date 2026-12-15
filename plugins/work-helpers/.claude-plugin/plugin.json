@@ -1,0 +1,11 @@
+{
+  "name": "work-helpers",
+  "version": "0.1.0",
+  "description": "Blocks git push, dates prompts with relative time, chimes after long turns, shows the token weight of tool results",
+  "author": {
+    "name": "Oleksandr Zaturskyi",
+    "url": "https://github.com/OleksandrZaturskyi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/OleksandrZaturskyi/claude-code-mods"
+}
