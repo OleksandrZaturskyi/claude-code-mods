@@ -1,6 +1,6 @@
 {
   "name": "context-line",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A dim row under the status line: context tokens and their split by category, as /context estimates it",
   "types": "./types/index.d.ts",
   "author": {

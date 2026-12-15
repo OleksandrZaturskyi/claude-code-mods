@@ -80,6 +80,16 @@ export const register: Register = on => {
     return started
   })
 
+  // /clear, /resume, /branch and /rewind swap the conversation without a session.start:
+  // re-estimate for the new one, or the row stays empty until the first tool call
+  on('session.load', async ($, e, next) => {
+    const loaded = await next(e)
+
+    void measure($)
+
+    return loaded
+  })
+
   on('turn.complete', async ($, e, next) => {
     const completed = await next(e)
 
