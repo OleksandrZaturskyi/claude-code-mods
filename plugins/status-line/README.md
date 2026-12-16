@@ -14,6 +14,8 @@ The effort, `5h` and `7d` always show and have a fixed width, so the segments af
 
 The line is rebuilt at session start, after `/clear`, `/resume`, `/branch` or `/rewind`, when a limit moves, when the effort changes, when a prompt is sent, after each turn and after tool calls (at most every 3 seconds). It replaces the output of a `statusLine` command from your settings, so remove that setting to keep the command from running for nothing. Where managed settings name a status line command, the mod leaves that line as it is.
 
+For the git segment the mod runs `git -C <session folder> --no-optional-locks status --porcelain=v1 --branch` (read-only, with a 5-second timeout) and reads its output. It runs nothing else, sends no requests and stores nothing.
+
 The context is left out: the `context-line` mod shows it in its own row.
 
 It draws on the terminal only.

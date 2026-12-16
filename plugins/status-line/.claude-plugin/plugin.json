@@ -1,7 +1,7 @@
 {
   "name": "status-line",
-  "version": "0.1.0",
-  "description": "The status line: model and effort, context, 5h and 7d limits coloured by use, git branch with changed files and unpushed commits",
+  "version": "0.1.1",
+  "description": "The status line: model and effort, 5h and 7d limits coloured by use, git branch with changed files and unpushed commits",
   "types": "./types/index.d.ts",
   "author": {
     "name": "Oleksandr Zaturskyi",
