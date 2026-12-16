@@ -1,10 +1,11 @@
 # claude-code-mods
 
-Two small mods for [Claude Code](https://code.claude.com): hooks modules that change its interface and behaviour. Each installs on its own.
+Three small mods for [Claude Code](https://code.claude.com): hooks modules that change its interface and behaviour. Each installs on its own.
 
 | Mod                                  | What it does                                                                                                                              |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | [context-line](plugins/context-line) | A dim row under the status line: how full the context is and what fills it, re-estimated after every turn and tool call                   |
+| [status-line](plugins/status-line)   | The status line: model and effort, 5h and 7d limits coloured by use, git branch with changed files and unpushed commits                   |
 | [work-helpers](plugins/work-helpers) | Blocks pushing from the model's shell, adds today's date to prompts with relative time, chimes after long turns, marks heavy tool results |
 
 ## Install
@@ -13,6 +14,7 @@ At the prompt of a Claude Code terminal session:
 
 ```
 /plugin install context-line --marketplace OleksandrZaturskyi/claude-code-mods
+/plugin install status-line --marketplace OleksandrZaturskyi/claude-code-mods
 /plugin install work-helpers --marketplace OleksandrZaturskyi/claude-code-mods
 ```
 
@@ -33,6 +35,7 @@ Clone the repository and add the folder itself as a marketplace: Claude Code the
 ```
 claude plugin marketplace add /path/to/claude-code-mods
 claude plugin install context-line@claude-code-mods
+claude plugin install status-line@claude-code-mods
 claude plugin install work-helpers@claude-code-mods
 ```
 
@@ -48,7 +51,7 @@ No npm package carries those types: Claude Code writes them itself, and `types` 
 Check before committing:
 
 ```
-npm run check      # oxlint, Prettier check, tsc, then validate and test both mods
+npm run check      # oxlint, Prettier check, tsc, then validate and test every mod
 npm run format     # Prettier writes the fixes
 ```
 
@@ -62,7 +65,7 @@ Each mod has its own version and tags, in Claude Code's `<mod>--v<version>` form
 2. From `plugins/<mod>`, with a clean tree: `claude plugin tag` (it validates the mod and refuses a tag that exists; `--dry-run` shows the plan)
 3. `git push origin main <mod>--v<version>`
 
-Users get the update only when `version` changes: Claude Code keeps the cached copy until then. An older release installs with the marketplace pinned to its tag: `claude plugin marketplace add OleksandrZaturskyi/claude-code-mods#<mod>--v<version>` (it pins both mods to that commit).
+Users get the update only when `version` changes: Claude Code keeps the cached copy until then. An older release installs with the marketplace pinned to its tag: `claude plugin marketplace add OleksandrZaturskyi/claude-code-mods#<mod>--v<version>` (it pins every mod to that commit).
 
 To try an older release of one mod alone, check its tag out beside the clone and load it for one session, with the installed copy disabled meanwhile:
 

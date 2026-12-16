@@ -10,7 +10,7 @@ Claude Code mods (hooks modules) published as one marketplace. Install, developm
 
 ## After a change
 
-- `npm run check` must pass (oxlint, Prettier, tsc, validate and test both mods); `npm run format` fixes formatting
+- `npm run check` must pass (oxlint, Prettier, tsc, validate and test every mod); `npm run format` fixes formatting
 - A new behaviour gets a test in `hooks/register.test.ts(x)` where the test API can drive it; say so when it can't
 - Update the mod's README and the table in `README.md` when what the mod does changes
 - The user's installed copy reads this folder: tell them to run `/reload-plugins`, and say what to look at to see the change

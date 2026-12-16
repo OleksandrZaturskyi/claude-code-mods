@@ -1,11 +1,18 @@
 {
   "name": "claude-code-mods",
-  "owner": { "name": "Oleksandr Zaturskyi" },
+  "owner": {
+    "name": "Oleksandr Zaturskyi"
+  },
   "plugins": [
     {
       "name": "context-line",
       "source": "./plugins/context-line",
       "description": "A dim row under the status line: context tokens and their split by category"
+    },
+    {
+      "name": "status-line",
+      "source": "./plugins/status-line",
+      "description": "The status line: model and effort, context, 5h and 7d limits coloured by use, git branch with changed files and unpushed commits"
     },
     {
       "name": "work-helpers",
